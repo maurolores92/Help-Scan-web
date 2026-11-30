@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutUs } from './components/AboutUs';
@@ -11,7 +11,7 @@ import { DemoRequestModal } from './components/DemoRequestModal';
 import { TechBackgroundCanvas } from './components/TechBackgroundCanvas';
 
 export function App() {
-  const [demoModalOpen, setDemoModalOpen] = useState<boolean>(false);
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
   const [selectedDemoTitle, setSelectedDemoTitle] = useState<string | null>(null);
 
   const handleRequestDemo = (demoTitle?: string) => {
@@ -19,11 +19,16 @@ export function App() {
     setDemoModalOpen(true);
   };
 
+  const handleCloseDemo = useCallback(() => {
+    setDemoModalOpen(false);
+    setSelectedDemoTitle(null);
+  }, []);
+
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+    <div className="app-shell">
       <TechBackgroundCanvas />
       <Navbar onRequestDemo={() => handleRequestDemo()} />
-      <main style={{ flexGrow: 1, position: 'relative', zIndex: 1 }}>
+      <main className="app-main">
         <Hero onRequestDemo={() => handleRequestDemo()} />
         <AboutUs />
         <Features />
@@ -32,17 +37,9 @@ export function App() {
         <Contact />
       </main>
       <Footer />
-      <DemoRequestModal
-        isOpen={demoModalOpen}
-        selectedDemo={selectedDemoTitle}
-        onClose={() => {
-          setDemoModalOpen(false);
-          setSelectedDemoTitle(null);
-        }}
-      />
+      <DemoRequestModal isOpen={demoModalOpen} selectedDemo={selectedDemoTitle} onClose={handleCloseDemo} />
     </div>
   );
 }
 
 export default App;
-

@@ -1,0 +1,237 @@
+/* ==========================================================================
+   NAVBAR: header fijo que se compacta con el scroll + scrollspy + menú popover
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background-color: rgb(248 250 252 / 0.72);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease,
+    border-color var(--duration-base) ease;
+}
+
+/* Fallback (sin scroll-driven animations): el hook marca data-scrolled */
+.site-header[data-scrolled='true'] {
+  background-color: rgb(255 255 255 / 0.94);
+  border-bottom-color: var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+/* Nativo: el estado "compacto" está atado al scroll del documento, sin JS */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @keyframes header-settle {
+    to {
+      background-color: rgb(255 255 255 / 0.94);
+      border-bottom-color: var(--border-color);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  .site-header {
+    animation: header-settle auto linear both;
+    animation-timeline: scroll(block root);
+    animation-range: 0 80px;
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-block-size: var(--header-height);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.brand__logo {
+  height: 2.5rem;
+  width: auto;
+}
+
+.brand__tagline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.brand__tagline strong {
+  color: var(--text-secondary);
+}
+
+.brand__cloud {
+  padding: 0 0.4rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* --- Lista de links (inline en desktop, popover en mobile) --- */
+.nav-menu {
+  list-style: none;
+  scroll-target-group: auto;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.25rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.25rem 0.15rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+  scale: 0 1;
+  transition: scale var(--duration-base) var(--ease-out);
+}
+
+.nav-link:hover {
+  color: var(--color-primary-strong);
+}
+
+/* Scrollspy: nativo (:target-current) o fallback (.target-current). Subrayado + color, no solo color */
+.nav-link:is(:target-current, .target-current) {
+  color: var(--text-main);
+}
+
+.nav-link:is(:target-current, .target-current)::after {
+  scale: 1 1;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menu-button {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color-strong);
+  background-color: var(--bg-surface);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+/* --- Desktop --- */
+.site-header:not(.is-compact) .nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* --- Mobile / compacto: el mismo <ul> pasa a ser un popover --- */
+.site-header.is-compact .menu-button {
+  display: inline-flex;
+}
+
+.site-header.is-compact .nav-actions--desktop {
+  display: none;
+}
+
+.site-header.is-compact .nav-menu {
+  position: fixed;
+  inset: calc(var(--header-height) + 0.5rem) var(--gutter) auto auto;
+  width: min(22rem, calc(100dvw - 2 * var(--gutter)));
+  max-height: calc(100dvh - var(--header-height) - 2rem);
+  overflow: auto;
+  padding: 1rem;
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition-property: opacity, translate, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 -0.5rem;
+  }
+}
+
+.site-header.is-compact .nav-menu:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 0;
+
+    @starting-style {
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+.site-header.is-compact .nav-link {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+}
+
+.site-header.is-compact .nav-link::after {
+  inset: 0.6rem auto 0.6rem 0;
+  width: 3px;
+  height: auto;
+  scale: 1 0;
+}
+
+.site-header.is-compact .nav-link:is(:target-current, .target-current)::after {
+  scale: 1 1;
+}
+
+.nav-menu__mobile-actions {
+  display: none;
+}
+
+.site-header.is-compact .nav-menu__mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}

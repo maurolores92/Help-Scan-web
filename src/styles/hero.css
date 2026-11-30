@@ -1,0 +1,153 @@
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.hero {
+  padding-top: calc(var(--header-height) + clamp(2.5rem, 1.5rem + 4vw, 4.5rem));
+  padding-bottom: var(--section-space);
+  position: relative;
+  overflow: clip;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 1rem + 4vw, 4rem);
+  align-items: center;
+}
+
+.hero__title {
+  font-size: var(--text-display);
+  font-weight: 900;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.035em;
+  margin-bottom: 1.25rem;
+}
+
+.hero__lead {
+  font-size: var(--text-lead);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 60ch;
+  margin-bottom: 2rem;
+}
+
+.hero__lead strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero__assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hero__assurances li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero__assurances svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.hero__media {
+  aspect-ratio: 5 / 4;
+}
+
+/* Única línea de escaneo animada de la página: cuenta la historia del producto */
+.scan-beam {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--color-secondary-bright) 25%, var(--color-primary-bright) 50%, var(--color-secondary-bright) 75%, transparent);
+  box-shadow: 0 0 16px 3px rgb(56 189 248 / 0.55);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes scan-sweep {
+    0% {
+      top: 4%;
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 0.9;
+    }
+    100% {
+      top: 96%;
+      opacity: 0;
+    }
+  }
+
+  .scan-beam {
+    /* Una sola pasada (< 5 s, WCAG 2.2.2): comunica "escaneo" sin quedar en loop */
+    animation: scan-sweep 4s ease-in-out 0.6s 1 both;
+  }
+}
+
+/* --- Integraciones: canales de entrada y ERPs compatibles --- */
+.integrations {
+  margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.integrations__label {
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.integrations__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.erp-name {
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+}
+
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .integrations {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,217 +1,106 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Sparkles, ArrowUpRight } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowUpRight, Menu, Sparkles } from 'lucide-react';
+import { NAV_LINKS, PORTAL_LOGIN_URL } from '../constants/contactInfo';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useScrollSpy } from '../hooks/useScrollSpy';
+import { useHeaderScrollFallback } from '../hooks/useHeaderScrollFallback';
 
 interface NavbarProps {
   onRequestDemo: () => void;
 }
 
-const PORTAL_URL = import.meta.env.VITE_PORTAL_URL || 'http://localhost:3000';
+const MENU_ID = 'site-menu';
+
+/** Atributos de Popover API aún no tipados en @types/react 18. */
+const popoverAttrs = (enabled: boolean) => (enabled ? ({ popover: 'auto' } as Record<string, string>) : {});
+const popoverTargetAttrs = { popovertarget: MENU_ID } as Record<string, string>;
+
+const hideMenu = () => {
+  const menu = document.getElementById(MENU_ID);
+  if (!menu?.hasAttribute('popover') || !('hidePopover' in menu)) return;
+  try {
+    menu.hidePopover();
+  } catch {
+    // Ya estaba cerrado: hidePopover() lanza InvalidStateError en algunos navegadores
+  }
+};
 
 export const Navbar: React.FC<NavbarProps> = ({ onRequestDemo }) => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const isCompact = useMediaQuery('(max-width: 960px)');
 
+  useScrollSpy(navRef);
+  useHeaderScrollFallback(headerRef);
+
+  // Al pasar a desktop se quita el atributo popover; cerrar evita un estado abierto huérfano
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (!isCompact) hideMenu();
+  }, [isCompact]);
 
-  const navLinks = [
-    { label: 'Inicio', href: '#inicio' },
-    { label: 'HelpCopies SRL', href: '#nosotros' },
-    { label: 'Soluciones', href: '#por-que-elegirnos' },
-    { label: 'Demos', href: '#demos' },
-    { label: 'Contacto', href: '#contacto' },
-  ];
+  const handleRequestDemo = () => {
+    hideMenu();
+    onRequestDemo();
+  };
 
   return (
-    <nav
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        transition: 'all 0.3s ease',
-        backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.92)' : 'rgba(248, 250, 252, 0.72)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        borderBottom: scrolled ? '1px solid var(--border-color)' : '1px solid rgba(15, 23, 42, 0.04)',
-        boxShadow: scrolled ? 'var(--shadow-md)' : 'none',
-        padding: scrolled ? '0.7rem 0' : '1rem 0',
-      }}
-    >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {/* Logo */}
-        <a
-          href="#inicio"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-start',
-            lineHeight: 1.1,
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <img
-              src="/images/HelpScan-plano.png"
-              alt="HelpScan Logo"
-              style={{
-                height: '50px',
-                width: 'auto',
-                objectFit: 'contain',
-                display: 'block',
-              }}
-            />
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span
-              style={{
-                fontSize: '0.625rem',
-                fontWeight: 700,
-                textTransform: 'uppercase',
-                padding: '0rem 0.45rem',
-                borderRadius: '9999px',
-                backgroundColor: 'var(--color-primary-soft)',
-                color: 'var(--color-primary-hover)',
-                border: '1px solid rgba(50, 160, 72, 0.25)',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              CLOUD
+    <header ref={headerRef} className={`site-header${isCompact ? ' is-compact' : ''}`}>
+      <div className="container site-header__inner">
+        <a href="#inicio" className="brand" aria-label="HelpScan, ir al inicio">
+          <img
+            className="brand__logo"
+            src="/images/optimized/helpscan-logo-128.webp"
+            srcSet="/images/optimized/helpscan-logo-64.webp 1x, /images/optimized/helpscan-logo-128.webp 2x"
+            width={285}
+            height={64}
+            alt=""
+          />
+          <span className="brand__tagline">
+            <span className="brand__cloud">CLOUD</span>
+            <span>
+              por <strong>HelpCopies SRL</strong>
             </span>
-            <p style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', margin: 0, fontWeight: 500 }}>
-              por <strong style={{ color: 'var(--text-secondary)' }}>HelpCopies SRL</strong>
-            </p>
-          </div>
-
+          </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <div className="nav-desktop-links">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              style={{
-                fontSize: '0.875rem',
-                fontWeight: 600,
-                color: 'var(--text-secondary)',
-                transition: 'color 0.2s ease',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-primary)')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
+        <nav ref={navRef} className="site-nav" aria-label="Principal">
+          <button type="button" className="menu-button" aria-controls={MENU_ID} {...popoverTargetAttrs}>
+            <Menu size={18} aria-hidden="true" />
+            <span>Menú</span>
+          </button>
 
-        {/* Desktop Right CTA Actions */}
-        <div className="nav-desktop-actions">
-          <a
-            href={`${PORTAL_URL}/login`}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.25rem',
-              fontSize: '0.875rem',
-              fontWeight: 600,
-              color: 'var(--text-main)',
-              padding: '0.58rem 1rem',
-              borderRadius: '0.625rem',
-              border: '1px solid var(--border-color)',
-              backgroundColor: '#ffffff',
-              transition: 'all 0.2s',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = 'var(--color-primary)';
-              e.currentTarget.style.color = 'var(--color-primary)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = 'var(--border-color)';
-              e.currentTarget.style.color = 'var(--text-main)';
-            }}
-          >
+          <ul id={MENU_ID} className="nav-menu" {...popoverAttrs(isCompact)}>
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="nav-link" onClick={hideMenu}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li className="nav-menu__mobile-actions">
+              <a href={PORTAL_LOGIN_URL} className="btn btn--secondary btn--block">
+                <span>Ingresar al Portal</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <button type="button" onClick={handleRequestDemo} className="btn btn--primary btn--block">
+                <Sparkles size={16} aria-hidden="true" />
+                <span>Solicitar demostración</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="nav-actions nav-actions--desktop">
+          <a href={PORTAL_LOGIN_URL} className="btn btn--secondary btn--sm">
             <span>Portal Clientes</span>
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
-          <button
-            onClick={onRequestDemo}
-            className="btn-primary"
-            style={{
-              padding: '0.62rem 1.25rem',
-              fontSize: '0.875rem',
-            }}
-          >
-            <Sparkles size={15} />
-            <span>Solicitar Demostración</span>
+          <button type="button" onClick={onRequestDemo} className="btn btn--primary btn--sm">
+            <Sparkles size={15} aria-hidden="true" />
+            <span>Solicitar demostración</span>
           </button>
         </div>
-
-        {/* Mobile Hamburger Button */}
-        <button
-          className="nav-mobile-toggle"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-label="Abrir menú"
-          style={{
-            padding: '0.5rem',
-            borderRadius: '0.5rem',
-            border: '1px solid var(--border-color)',
-            backgroundColor: '#ffffff',
-            color: 'var(--text-main)',
-          }}
-        >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
       </div>
-
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div
-          style={{
-            backgroundColor: '#ffffff',
-            borderBottom: '1px solid var(--border-color)',
-            padding: '1.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem',
-            boxShadow: 'var(--shadow-lg)',
-          }}
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-main)' }}
-            >
-              {link.label}
-            </a>
-          ))}
-          <div style={{ height: '1px', backgroundColor: 'var(--border-color)', margin: '0.25rem 0' }} />
-          <a
-            href={`${PORTAL_URL}/login`}
-            style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--color-primary)' }}
-          >
-            Iniciar Sesión en el Portal &rarr;
-          </a>
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onRequestDemo();
-            }}
-            className="btn-primary"
-            style={{ width: '100%' }}
-          >
-            <Sparkles size={16} />
-            <span>Solicitar Demostración</span>
-          </button>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 };

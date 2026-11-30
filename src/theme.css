@@ -1,55 +1,93 @@
 /* ==========================================================================
-   CONFIGURACIÓN DE ESTILOS Y TEMA (HC-SCAN WEB — PALETA OFICIAL HELPCOPIES SRL)
-   Sincronizado con el sistema de diseño del Portal Frontend (Vuexy / MUI).
+   TOKENS DE DISEÑO — HELP SCAN WEB (Paleta oficial HelpCopies SRL)
+   Regla de color: verde = acción/marca, cian = acento secundario, resto neutros.
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   /* --- Tipografía --- */
   --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* --- Colores Principales (HelpCopies / HC-Scan) --- */
-  --color-primary: #32a048;             /* Verde corporativo Help Scan */
-  --color-primary-hover: #29853c;       /* Verde oscuro al pasar cursor */
-  --color-primary-bright: #48b85f;      /* Verde claro brillante */
-  --color-primary-light: #f0fdf4;       /* Fondo verde muy suave para cards */
-  --color-primary-soft: rgba(50, 160, 72, 0.1);
-  --color-primary-glow: rgba(50, 160, 72, 0.28);
+  /* Escala fluida: clamp(min rem, rem + vw, max rem) — max ≤ 2.5× min (WCAG 1.4.4) */
+  --text-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-h2: clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-xs: 0.8125rem;
+  --text-eyebrow: 0.75rem;
 
-  --color-secondary: #0284c7;           /* Laser Cyan / IA Scanner */
-  --color-secondary-hover: #0369a1;
-  --color-secondary-light: #f0f9ff;
-  --color-secondary-soft: rgba(2, 132, 199, 0.1);
-  --color-secondary-glow: rgba(2, 132, 199, 0.25);
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --tracking-tight: -0.025em;
 
-  --color-accent: #10b981;              /* Clean Emerald */
-  --color-accent-light: #ecfdf5;
-  --color-accent-soft: rgba(16, 185, 129, 0.12);
+  /* --- Marca --- */
+  --color-primary: #32a048;
+  --color-primary-hover: #29853c;
+  --color-primary-strong: #1f6b2f;      /* texto verde sobre fondos claros (contraste AA) */
+  --color-primary-bright: #48b85f;      /* verde sobre fondos oscuros */
+  --color-primary-light: #f0fdf4;
+  --color-primary-soft: rgb(50 160 72 / 0.1);
+  --color-primary-glow: rgb(50 160 72 / 0.28);
 
-  --color-warning: #f59e0b;             /* Amber */
-  --color-slate-dark: #0f172a;          /* Slate 900 */
-  --color-slate-surface: #1e293b;       /* Slate 800 */
+  --color-secondary: #0284c7;
+  --color-secondary-soft: rgb(2 132 199 / 0.1);
+  --color-secondary-bright: #38bdf8;
 
-  /* --- Fondos Modo Claro (Light Mode) --- */
-  --bg-page: #f8fafc;                   /* Slate 50 */
-  --bg-surface: #ffffff;                /* Paper puro */
-  --bg-card: #ffffff;
-  --bg-subtle: #f1f5f9;                 /* Slate 100 */
-  --bg-subtle-alt: #e2e8f0;             /* Slate 200 */
+  --color-warning: #b45309;
+  --color-warning-soft: rgb(245 158 11 / 0.12);
+  --color-danger: #b91c1c;
+  --color-danger-soft: rgb(239 68 68 / 0.08);
 
-  /* --- Bordes y Sombras --- */
-  --border-color: rgba(15, 23, 42, 0.08);
-  --border-color-strong: rgba(15, 23, 42, 0.15);
-  --border-focus: #32a048;
+  /* --- Superficies --- */
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-band: rgb(255 255 255 / 0.78);   /* banda translúcida: deja ver el canvas */
+  --bg-subtle: #f1f5f9;
+  --bg-footer: #eef2f6;
+  --bg-ink: #0f172a;                    /* bandas oscuras */
+  --bg-ink-raised: #1e293b;
 
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 6px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-  --shadow-lg: 0 14px 32px -6px rgba(15, 23, 42, 0.09), 0 6px 12px -4px rgba(15, 23, 42, 0.04);
-  --shadow-xl: 0 24px 48px -10px rgba(15, 23, 42, 0.14), 0 10px 20px -6px rgba(50, 160, 72, 0.08);
+  /* --- Bordes --- */
+  --border-color: rgb(15 23 42 / 0.08);
+  --border-color-strong: rgb(15 23 42 / 0.16);
+  --border-on-ink: rgb(255 255 255 / 0.12);
 
-  /* --- Textos --- */
-  --text-main: #0f172a;                 /* Slate 900 */
-  --text-secondary: #334155;            /* Slate 700 */
-  --text-muted: #64748b;                /* Slate 500 */
+  /* --- Texto --- */
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #5b6b80;
   --text-inverse: #ffffff;
+  --text-on-ink: #e2e8f0;
+  --text-on-ink-muted: #94a3b8;
+
+  /* --- Sombras --- */
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-md: 0 6px 16px -4px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 18px 40px -12px rgb(15 23 42 / 0.16);
+  --shadow-media: 0 28px 60px -18px rgb(15 23 42 / 0.35);
+
+  /* --- Forma y espacio --- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  --section-space: clamp(4rem, 2.5rem + 6vw, 7rem);
+  --container-max: 1200px;
+  --gutter: clamp(1rem, 0.5rem + 2vw, 1.5rem);
+  --header-height: 4.5rem;
+
+  /* --- Movimiento --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.18s;
+  --duration-base: 0.3s;
+
+  /* --- Scrollbar --- */
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-track: var(--bg-page);
 }

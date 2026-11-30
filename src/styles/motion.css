@@ -1,0 +1,29 @@
+/* ==========================================================================
+   MOVIMIENTO: entrada al scrollear (CSS nativo) y entrada del Hero
+   Decorativo → mejora progresiva: sin soporte, el contenido aparece estático.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+
+  .hero-enter {
+    animation: rise-in 0.7s var(--ease-out) both;
+  }
+
+  .hero-enter--delayed {
+    animation-delay: 0.12s;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
