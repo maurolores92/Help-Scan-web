@@ -10,8 +10,9 @@ services:
         VITE_HEALTH_PORTAL_URL: ${VITE_HEALTH_PORTAL_URL:-https://salud.helpscan.com.ar}
     container_name: help_scan_web
     restart: unless-stopped
-    ports:
-      - "3001:3001"
+    # Solo visible dentro de la red de Docker: Traefik (Coolify) lo alcanza por la red interna.
+    expose:
+      - "3001"
     healthcheck:
       test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:3001/ || exit 1"]
       interval: 30s
