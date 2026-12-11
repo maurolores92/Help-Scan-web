@@ -7,6 +7,14 @@
   position: relative;
 }
 
+/* Fondo de partículas fijo detrás de todo el contenido */
+.tech-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .page-shell__main {
   flex-grow: 1;
   position: relative;
