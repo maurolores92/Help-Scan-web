@@ -62,14 +62,23 @@
   display: block;
 }
 
-.brand-logo__tagline {
-  font-size: 0.6875rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.brand-logo__tagline strong {
-  color: var(--text-secondary);
+/* Chip "HelpCopies": mismo formato que los chips Admin/Salud de los portales,
+   con el degradé verde (Admin) → verde azulado (Salud). */
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 18px;
+  margin-top: 0.2rem;
+  padding: 0 0.5rem 0 0.4rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-primary-hover) 0%, var(--color-health-hover) 100%);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.025rem;
+  line-height: 1;
+  box-shadow: 0 2px 6px -1px rgba(13, 148, 136, 0.35);
 }
 
 .site-nav {
