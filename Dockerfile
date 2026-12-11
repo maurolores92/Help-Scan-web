@@ -13,10 +13,15 @@ RUN npm ci
 COPY . .
 
 # Variables inyectadas en tiempo de compilación por Vite
+# VITE_API_URL: API de HelpScan Admin · VITE_HEALTH_API_URL: API de HelpScan Salud
 ARG VITE_API_URL=https://api-scan.helpcopies.com/api
-ARG VITE_PORTAL_URL=https://scan.helpcopies.com
+ARG VITE_HEALTH_API_URL=
+ARG VITE_ADMIN_PORTAL_URL=https://admin.helpscan.com.ar
+ARG VITE_HEALTH_PORTAL_URL=https://salud.helpscan.com.ar
 ENV VITE_API_URL=$VITE_API_URL
-ENV VITE_PORTAL_URL=$VITE_PORTAL_URL
+ENV VITE_HEALTH_API_URL=$VITE_HEALTH_API_URL
+ENV VITE_ADMIN_PORTAL_URL=$VITE_ADMIN_PORTAL_URL
+ENV VITE_HEALTH_PORTAL_URL=$VITE_HEALTH_PORTAL_URL
 
 RUN npm run build
 
@@ -25,7 +30,7 @@ RUN npm run build
 # =========================================================================
 FROM nginx:1.27-alpine AS runner
 
-# Configuración Nginx para SPA en el puerto 3001
+# Configuración Nginx del sitio multipágina en el puerto 3001
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copiar compilado estático desde el builder

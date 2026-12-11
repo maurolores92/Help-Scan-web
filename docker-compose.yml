@@ -5,7 +5,9 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_URL: ${VITE_API_URL:-https://api-scan.helpcopies.com/api}
-        VITE_PORTAL_URL: ${VITE_PORTAL_URL:-https://scan.helpcopies.com}
+        VITE_HEALTH_API_URL: ${VITE_HEALTH_API_URL:-}
+        VITE_ADMIN_PORTAL_URL: ${VITE_ADMIN_PORTAL_URL:-https://admin.helpscan.com.ar}
+        VITE_HEALTH_PORTAL_URL: ${VITE_HEALTH_PORTAL_URL:-https://salud.helpscan.com.ar}
     container_name: help_scan_web
     restart: unless-stopped
     ports:

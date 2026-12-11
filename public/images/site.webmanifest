@@ -1,6 +1,6 @@
 {
-  "name": "Help Scan por HelpCopies SRL",
-  "short_name": "Help Scan",
+  "name": "HelpScan by HelpCopies",
+  "short_name": "HelpScan",
   "icons": [
     {
       "src": "/images/android-chrome-192x192.png",
